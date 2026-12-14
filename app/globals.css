@@ -131,3 +131,50 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Ползунок шкалы дерзости */
+.bd-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+.bd-range::-webkit-slider-runnable-track {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--bd-border);
+}
+.bd-range::-moz-range-track {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--bd-border);
+}
+.bd-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 44px;
+  height: 44px;
+  margin-top: -15px;
+  border-radius: 50%;
+  background: var(--bd-text);
+  border: 6px solid var(--bd-bg);
+  box-shadow: 0 0 0 3px var(--bd-text);
+}
+.bd-range::-moz-range-thumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bd-text);
+  border: 6px solid var(--bd-bg);
+}
+.bd-range:focus-visible {
+  outline: none;
+}
+.bd-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--bd-text), 0 0 0 7px var(--bd-accent);
+}
+.bd-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px var(--bd-accent);
+}

@@ -6,6 +6,7 @@
  *   TELEGRAM_CHAT_ID   — id чата, куда бот пишет заявки
  */
 import {
+  boldnessLabels,
   deliveryLabels,
   normalizeOrder,
   validateOrder,
@@ -67,10 +68,16 @@ function formatContact(contact: string): string {
 }
 
 function buildMessage(order: OrderPayload): string {
-  const lines: string[] = ["<b>Новая заявка с сайта</b>", ""];
+  const title = order.jar
+    ? "Заявка из конструктора банки"
+    : order.surprise
+      ? "Заявка «Удиви меня»"
+      : "Новая заявка с сайта";
+  const lines: string[] = [`<b>${title}</b>`, ""];
   const add = (label: string, value: string) => {
     if (value) lines.push(`<b>${label}:</b> ${value}`);
   };
+  const list = (items: string[]) => escapeHtml(items.join(", "));
 
   add("Имя", escapeHtml(order.name));
   add("Контакт", formatContact(order.contact));
@@ -78,9 +85,28 @@ function buildMessage(order: OrderPayload): string {
   add("Повод", escapeHtml(order.reason));
   add("Бюджет", escapeHtml(order.budget));
   add("Когда", order.date ? formatDate(order.date) : "");
-  add("Получение", deliveryLabels[order.delivery]);
+  if (!order.surprise && !order.jar) add("Получение", deliveryLabels[order.delivery]);
+  add("Куда везти", escapeHtml(order.address));
+  if (order.boldness) {
+    add("Дерзость", `${order.boldness}/5 — ${boldnessLabels[order.boldness - 1]}`);
+  }
+  if (order.surprise) {
+    add("Барабан выдал", order.picks.length ? list(order.picks) : "не крутили, на ваш вкус");
+  }
+  if (order.jar) {
+    add("Банка", escapeHtml(`${order.jar.can}, ${order.jar.size}, ${order.jar.mood.toLowerCase()}`));
+    add("Цветы в банке", order.jar.flowers.length ? list(order.jar.flowers) : "на ваш выбор");
+  }
   if (order.flowers) {
     lines.push("", "<b>Пожелания:</b>", escapeHtml(order.flowers));
+  }
+  if (order.note) {
+    const sign = order.anonymous
+      ? "Тайный поклонник"
+      : order.signature
+        ? `— ${order.signature}`
+        : "без подписи";
+    lines.push("", "<b>Записка:</b>", escapeHtml(order.note), `<i>${escapeHtml(sign)}</i>`);
   }
   return lines.join("\n");
 }
