@@ -3,9 +3,16 @@
  * поэтому цена «плюс-минус».
  *
  * Чтобы добавить букет: положи фото в public/photos/ и допиши объект в список.
- * fresh: true — букет попадает в блок «Свежак с базы» на главной.
+ * fresh: true — букет попадает ещё и в блок «Свежак с базы» на главной.
  */
 export type BouquetCategory = "bouquet" | "jar" | "tropic";
+
+/** Подписи категорий: так они выглядят в фильтре и на бейдже карточки */
+export const categoryLabels: Record<BouquetCategory, string> = {
+  bouquet: "Букеты",
+  jar: "Банки",
+  tropic: "Тропики",
+};
 
 export type Bouquet = {
   name: string;
@@ -22,10 +29,18 @@ export type Bouquet = {
 export const bouquets: Bouquet[] = [
   {
     name: "Тропический замес",
-    note: "Протея, пальма, нерине, краспедия",
+    note: "Протея, пальма, нерине, краспедия, папоротник",
     image: "/photos/tropic1.jpg",
     price: "[ЦЕНА]",
     category: "tropic",
+    fresh: true,
+  },
+  {
+    name: "Синий дельфин",
+    note: "Дельфиниум, гортензия, антуриум, подсолнух",
+    image: "/photos/side.jpg",
+    price: "[ЦЕНА]",
+    category: "jar",
     fresh: true,
   },
   {
@@ -33,16 +48,15 @@ export const bouquets: Bouquet[] = [
     note: "Цимбидиум, гербера, калла, эрингиум",
     image: "/photos/orchid1.jpg",
     price: "[ЦЕНА]",
-    category: "bouquet",
+    category: "tropic",
     fresh: true,
   },
   {
-    name: "Синий дельфин",
-    note: "Дельфиниум, гортензия, антуриум",
-    image: "/photos/close.jpg",
+    name: "Большая банка",
+    note: "Эвкалипт, гладиолус, краспедия, хризантема",
+    image: "/photos/hero.jpg",
     price: "[ЦЕНА]",
-    category: "bouquet",
-    fresh: true,
+    category: "jar",
   },
   {
     name: "Розовая протея",
@@ -51,6 +65,20 @@ export const bouquets: Bouquet[] = [
     price: "[ЦЕНА]",
     category: "tropic",
     fresh: true,
+  },
+  {
+    name: "Лохматый",
+    note: "Дельфиниум, гортензия, лейкоспермум, тюльпан",
+    image: "/photos/close.jpg",
+    price: "[ЦЕНА]",
+    category: "bouquet",
+  },
+  {
+    name: "Жёлтая орхидея",
+    note: "Цимбидиум, калла, монстера, гвоздика",
+    image: "/photos/orchid2.jpg",
+    price: "[ЦЕНА]",
+    category: "bouquet",
   },
 ];
 

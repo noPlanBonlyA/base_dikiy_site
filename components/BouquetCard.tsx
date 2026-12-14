@@ -1,39 +1,64 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Bouquet } from "@/content/bouquets";
+import { categoryLabels, type Bouquet } from "@/content/bouquets";
 
-/** Карточка букета: используется на главной и в каталоге */
+/**
+ * Карточка букета.
+ * На главной — компактная (variant="fresh"), в каталоге — с бейджем категории
+ * и кремовой кнопкой (variant="catalog").
+ */
 export function BouquetCard({
   bouquet,
+  variant = "fresh",
   className = "",
 }: {
   bouquet: Bouquet;
+  variant?: "fresh" | "catalog";
   className?: string;
 }) {
+  const isCatalog = variant === "catalog";
+  // В каталоге у страницы есть H1, поэтому названия карточек — H2; на главной — H3
+  const Title = isCatalog ? "h2" : "h3";
+
   return (
     <article
       className={`group relative flex flex-col overflow-hidden rounded-[20px] bg-surface sm:rounded-[24px] ${className}`}
     >
-      <div className="relative h-[280px] overflow-hidden sm:h-[380px]">
+      <div
+        className={`relative overflow-hidden ${isCatalog ? "h-[340px] sm:h-[400px]" : "h-[280px] sm:h-[380px]"}`}
+      >
         <Image
           src={bouquet.image}
           alt={bouquet.name}
           fill
-          sizes="(min-width: 1360px) 320px, (min-width: 640px) 50vw, 260px"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
+          sizes={
+            isCatalog
+              ? "(min-width: 1360px) 440px, (min-width: 640px) 50vw, 100vw"
+              : "(min-width: 1360px) 320px, (min-width: 640px) 50vw, 260px"
+          }
+          className="object-cover object-[center_35%] transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
         />
+        {isCatalog && (
+          <span className="absolute top-3.5 left-3.5 rounded-full bg-ink/80 px-3.5 py-2 text-[13px] font-extrabold">
+            {categoryLabels[bouquet.category]}
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-display text-[16px] font-bold sm:text-[20px]">{bouquet.name}</h3>
+          <Title className="font-display text-[16px] font-bold sm:text-[20px]">{bouquet.name}</Title>
           <span className="text-[14px] font-bold whitespace-nowrap text-accent sm:text-[15px]">
             ±{bouquet.price} ₽
           </span>
         </div>
-        <p className="text-[14px] leading-[1.5] text-muted sm:text-[15px]">{bouquet.note}</p>
+        <p className="flex-1 text-[14px] leading-[1.5] text-muted sm:text-[15px]">{bouquet.note}</p>
         <Link
-          href="#order"
-          className="mt-auto inline-flex min-h-12 items-center justify-center rounded-full border-2 border-line-strong text-[15px] font-extrabold no-underline transition-colors hover:border-accent hover:text-accent"
+          href="/#order"
+          className={`inline-flex min-h-12 items-center justify-center rounded-full text-[15px] font-extrabold no-underline transition-colors ${
+            isCatalog
+              ? "bg-cream text-ink hover:bg-accent hover:text-on-accent"
+              : "border-2 border-line-strong hover:border-accent hover:text-accent"
+          }`}
         >
           Хочу такой
           <span className="sr-only">: {bouquet.name}</span>

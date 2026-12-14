@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/content/site";
 import { Logo } from "./Logo";
@@ -8,6 +9,9 @@ import { ArrowRight, Burger, Close } from "./icons";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  // Текущий раздел подчёркиваем (только для настоящих страниц, не для якорей)
+  const isCurrent = (href: string) => href === pathname;
   const burgerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -47,7 +51,11 @@ export function Header() {
         <ul className="flex flex-wrap gap-7 text-[15px] font-semibold">
           {nav.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} className="link-hover no-underline">
+              <Link
+                href={item.href}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
+                className="link-hover no-underline decoration-2 underline-offset-[6px] aria-[current=page]:underline"
+              >
                 {item.label}
               </Link>
             </li>
@@ -106,7 +114,8 @@ export function Header() {
                   <Link
                     href={item.href}
                     onClick={close}
-                    className="link-hover block py-2 font-display text-[clamp(24px,7.4vw,36px)] font-black uppercase leading-[1.05] tracking-[-0.03em] no-underline"
+                    aria-current={isCurrent(item.href) ? "page" : undefined}
+                    className="link-hover block py-2 font-display text-[clamp(24px,7.4vw,36px)] font-black uppercase leading-[1.05] tracking-[-0.03em] no-underline aria-[current=page]:text-accent"
                   >
                     {item.label}
                   </Link>
