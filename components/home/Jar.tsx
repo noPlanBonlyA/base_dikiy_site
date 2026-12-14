@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { home } from "@/content/home";
+import { ArrowRight } from "../icons";
 import { btnLight } from "../ui";
 
 /** «Фирменная банка» */
@@ -44,9 +45,15 @@ export function Jar() {
             </li>
           ))}
         </ul>
-        <Link href="#order" className={`${btnLight} self-start`}>
-          {t.cta}
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link href="#order" className={btnLight}>
+            {t.cta}
+          </Link>
+          <Link href="/constructor" className="link-hover inline-flex min-h-11 items-center gap-2 text-[15px] font-extrabold sm:text-[17px]">
+            {t.builderLink}
+            <ArrowRight size={18} />
+          </Link>
+        </div>
       </div>
     </section>
   );

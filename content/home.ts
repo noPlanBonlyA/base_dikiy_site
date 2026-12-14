@@ -29,6 +29,7 @@ export const home = {
       { name: "ДИКАЯ", price: "[ЦЕНА]" },
     ],
     cta: "Хочу банку",
+    builderLink: "Собрать в конструкторе",
   },
 
   fresh: {
