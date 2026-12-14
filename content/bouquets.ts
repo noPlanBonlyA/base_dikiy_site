@@ -4,6 +4,7 @@
  *
  * Чтобы добавить букет: положи фото в public/photos/ и допиши объект в список.
  * fresh: true — букет попадает ещё и в блок «Свежак с базы» на главной.
+ * approved: true — на карточке появляется стикер «АВГУСТ ОДОБРИЛ».
  */
 export type BouquetCategory = "bouquet" | "jar" | "tropic";
 
@@ -24,6 +25,7 @@ export type Bouquet = {
   price: string;
   category: BouquetCategory;
   fresh?: boolean;
+  approved?: boolean;
 };
 
 export const bouquets: Bouquet[] = [
@@ -65,6 +67,7 @@ export const bouquets: Bouquet[] = [
     price: "[ЦЕНА]",
     category: "tropic",
     fresh: true,
+    approved: true,
   },
   {
     name: "Лохматый",

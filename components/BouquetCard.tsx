@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { categoryLabels, type Bouquet } from "@/content/bouquets";
+import { ApprovedSticker } from "./avgust/Avgust";
 
 /**
  * Карточка букета.
@@ -38,6 +39,9 @@ export function BouquetCard({
           }
           className="object-cover object-[center_35%] transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
         />
+        {bouquet.approved && (
+          <ApprovedSticker className="absolute top-3.5 right-3.5 scale-75 sm:top-[18px] sm:right-[18px] sm:scale-90" />
+        )}
         {isCatalog && (
           <span className="absolute top-3.5 left-3.5 rounded-full bg-ink/80 px-3.5 py-2 text-[13px] font-extrabold">
             {categoryLabels[bouquet.category]}
@@ -61,7 +65,10 @@ export function BouquetCard({
           }`}
         >
           Хочу такой
-          <span className="sr-only">: {bouquet.name}</span>
+          <span className="sr-only">
+            : {bouquet.name}
+            {bouquet.approved && " (Август одобрил)"}
+          </span>
         </Link>
       </div>
     </article>

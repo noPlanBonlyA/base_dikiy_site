@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Manrope, Unbounded } from "next/font/google";
+import { AvgustPeek } from "@/components/avgust/AvgustPeek";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { isFilled, site } from "@/content/site";
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <AvgustPeek />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
