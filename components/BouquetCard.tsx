@@ -53,7 +53,7 @@ export function BouquetCard({
         </div>
         <p className="flex-1 text-[14px] leading-[1.5] text-muted sm:text-[15px]">{bouquet.note}</p>
         <Link
-          href="/#order"
+          href={`/?bouquet=${encodeURIComponent(bouquet.name)}#order`}
           className={`inline-flex min-h-12 items-center justify-center rounded-full text-[15px] font-extrabold no-underline transition-colors ${
             isCatalog
               ? "bg-cream text-ink hover:bg-accent hover:text-on-accent"
