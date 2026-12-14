@@ -4,6 +4,7 @@ import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { Jar } from "@/components/home/Jar";
 import { Marquee } from "@/components/home/Marquee";
+import { SupplyFeed } from "@/components/home/SupplyFeed";
 import { OrderWizard } from "@/components/order/OrderWizard";
 
 export default function Home() {
@@ -13,7 +14,7 @@ export default function Home() {
       <Marquee />
       <Jar />
       <Fresh />
-      {/* Сюда встанет лента «Что приехало сегодня» (FEATURES.md, фишка 6) */}
+      <SupplyFeed />
       <HowItWorks />
       <OrderWizard />
       <Corporate />

@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
+  images: {
+    // Фото из постов Telegram-канала (блок «Что приехало сегодня»)
+    remotePatterns: [{ protocol: "https", hostname: "*.telesco.pe" }],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
