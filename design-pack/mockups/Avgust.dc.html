@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Пёс Август: 404 и стикер</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0B0A}
+a{color:#F3EEE3}a:hover{color:#F2D23A}
+@keyframes bd-wag{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.bd-wag{animation:bd-wag 1.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bd-peek{0%,60%,100%{transform:translateY(46%)}20%,45%{transform:translateY(0)}}
+.bd-peek{animation:bd-peek 5s ease-in-out infinite}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; background: #0C0B0A; color: #F3EEE3; font-family: Manrope, system-ui, sans-serif; padding: 64px 80px; display: flex; gap: 48px">
+
+<div style="flex: 1 1 0; min-width: 0; background: #17150F; border-radius: 36px; padding: 56px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A9A293">Страница 404</p>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 220px; line-height: 0.8; letter-spacing: -0.06em">4</span>
+<svg class="bd-wag" width="210" height="210" viewBox="0 0 200 200" role="img" aria-label="Пёс Август вместо нуля">
+<path d="M48 58 C20 60 14 118 34 132 C46 140 56 120 58 96 Z" fill="#7A5A3A"></path>
+<path d="M152 58 C180 60 186 118 166 132 C154 140 144 120 142 96 Z" fill="#7A5A3A"></path>
+<ellipse cx="100" cy="100" rx="58" ry="62" fill="#C9935A"></ellipse>
+<ellipse cx="100" cy="128" rx="34" ry="26" fill="#F3EEE3"></ellipse>
+<circle cx="78" cy="92" r="8" fill="#0C0B0A"></circle>
+<circle cx="122" cy="92" r="8" fill="#0C0B0A"></circle>
+<circle cx="80" cy="89" r="2.5" fill="#F3EEE3"></circle>
+<circle cx="124" cy="89" r="2.5" fill="#F3EEE3"></circle>
+<ellipse cx="100" cy="116" rx="13" ry="9" fill="#0C0B0A"></ellipse>
+<path d="M100 125 V134 M88 136 C94 142 106 142 112 136" stroke="#0C0B0A" stroke-width="4" fill="none" stroke-linecap="round"></path>
+<path d="M94 140 C94 158 106 158 106 140 Z" fill="#FF4F8B"></path>
+</svg>
+<span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 220px; line-height: 0.8; letter-spacing: -0.06em">4</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 620px">
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 48px; line-height: 1; letter-spacing: -0.03em">Август сожрал эту страницу</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #C9C2B3">Мы его уже отругали. Не сильно, он же звезда. Пока он переваривает, вот куда можно пойти:</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; border-radius: 999px; background: {{accent}}; color: #0C0B0A; font-weight: 800; font-size: 16px; text-decoration: none">На главную</a>
+<a href="Catalog.dc.html" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; border-radius: 999px; border: 2px solid #F3EEE3; font-weight: 800; font-size: 16px; text-decoration: none">Смотреть букеты</a>
+</div>
+</div>
+</div>
+
+<div style="flex: 0 0 480px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Стикер на лучших букетах</p>
+<article style="background: #17150F; border-radius: 28px; overflow: hidden; position: relative">
+<img src="../public/photos/tropic2.jpg" alt="Розовая протея" style="width: 100%; height: 420px; object-fit: cover; display: block">
+<div style="position: absolute; right: 18px; top: 18px; width: 128px; height: 128px; border-radius: 50%; background: {{accent}}; color: #0C0B0A; transform: rotate(12deg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 8px 24px rgba(0,0,0,0.4)">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="4"></circle><circle cx="6" cy="9" r="2"></circle><circle cx="10" cy="5.5" r="2"></circle><circle cx="14" cy="5.5" r="2"></circle><circle cx="18" cy="9" r="2"></circle></svg>
+<span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 13px; line-height: 1.1; text-align: center">АВГУСТ<br>ОДОБРИЛ</span>
+</div>
+<div style="padding: 18px 20px; display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 20px">Розовая протея</h2>
+<span style="font-size: 15px; font-weight: 700; color: {{accent}}">±[ЦЕНА] ₽</span>
+</div>
+</article>
+
+<div style="flex-grow: 1; background: #F3EEE3; color: #0C0B0A; border-radius: 28px; position: relative; overflow: hidden; padding: 24px">
+<p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase">Выглядывает при скролле</p>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.45; max-width: 300px">Раз в пару экранов Август высовывается из-за края страницы и прячется обратно.</p>
+<svg class="bd-peek" width="150" height="150" viewBox="0 0 200 200" aria-hidden="true" style="position: absolute; right: 30px; bottom: -6px">
+<path d="M48 58 C20 60 14 118 34 132 C46 140 56 120 58 96 Z" fill="#7A5A3A"></path>
+<path d="M152 58 C180 60 186 118 166 132 C154 140 144 120 142 96 Z" fill="#7A5A3A"></path>
+<ellipse cx="100" cy="100" rx="58" ry="62" fill="#C9935A"></ellipse>
+<ellipse cx="100" cy="128" rx="34" ry="26" fill="#F3EEE3"></ellipse>
+<circle cx="78" cy="92" r="8" fill="#0C0B0A"></circle>
+<circle cx="122" cy="92" r="8" fill="#0C0B0A"></circle>
+<ellipse cx="100" cy="116" rx="13" ry="9" fill="#0C0B0A"></ellipse>
+<ellipse cx="62" cy="182" rx="18" ry="12" fill="#C9935A"></ellipse>
+<ellipse cx="138" cy="182" rx="18" ry="12" fill="#C9935A"></ellipse>
+</svg>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F2D23A","options":["#F2D23A","#C6F23A","#FF4F8B","#5B8CFF"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#F2D23A' };
+  }
+}
+</script>
+</body>
+</html>

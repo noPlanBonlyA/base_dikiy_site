@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Удиви меня</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0B0A}
+a{color:#F3EEE3}a:hover{color:#F2D23A}
+input::placeholder{color:#7d776b}
+</style>
+</helmet>
+<div style="width: 1440px; height: 860px; box-sizing: border-box; background: #0C0B0A; color: #F3EEE3; font-family: Manrope, system-ui, sans-serif; padding: 64px 80px; display: flex; flex-direction: column; gap: 36px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Для тех, кто не знает, чего хочет</p>
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 72px; line-height: 0.92; letter-spacing: -0.04em">Удиви меня</h1>
+</div>
+<p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.5; color: #C9C2B3">Крути барабаны ради прикола. Финальный состав всё равно решат братья по тому, что сегодня на базе.</p>
+</div>
+
+<div style="display: flex; gap: 40px; flex-grow: 1">
+<div style="flex: 1 1 0; min-width: 0; background: {{accent}}; border-radius: 36px; padding: 32px; display: flex; flex-direction: column; gap: 24px; color: #0C0B0A">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; flex-grow: 1">
+<sc-for list="{{reels}}" as="r" hint-placeholder-count="3">
+<div style="background: #0C0B0A; color: #F3EEE3; border-radius: 24px; display: flex; flex-direction: column; overflow: hidden">
+<span style="padding: 14px 18px 0; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #A9A293">{{r.label}}</span>
+<div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; padding: 18px">
+<span style="font-size: 18px; font-weight: 700; color: #4A463C">{{r.prev}}</span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 30px; text-align: center; line-height: 1.05; {{r.mainStyle}}">{{r.cur}}</span>
+<span style="font-size: 18px; font-weight: 700; color: #4A463C">{{r.next}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<button type="button" onClick="{{spin}}" style="min-height: 72px; border: 0; border-radius: 999px; background: #0C0B0A; color: {{accent}}; font: 900 24px Unbounded, sans-serif; cursor: pointer">{{spinLabel}}</button>
+</div>
+
+<div style="flex: 0 0 440px; display: flex; flex-direction: column; gap: 18px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 14px">Бюджет, плюс-минус
+<input type="text" placeholder="₽" style="min-height: 56px; border: 2px solid #3A362C; border-radius: 16px; padding: 0 18px; font: 500 17px Manrope, sans-serif; background: transparent; color: #F3EEE3"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 14px">Куда везти
+<input type="text" placeholder="Район или адрес в Москве" style="min-height: 56px; border: 2px solid #3A362C; border-radius: 16px; padding: 0 18px; font: 500 17px Manrope, sans-serif; background: transparent; color: #F3EEE3"></label>
+<div style="background: #17150F; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px; margin-top: auto">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A9A293">Вердикт барабана</span>
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.25">{{verdict}}</p>
+</div>
+<button type="button" style="min-height: 60px; border: 0; border-radius: 999px; background: #F3EEE3; color: #0C0B0A; font: 800 17px Manrope, sans-serif; cursor: pointer">Доверяю, вези</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F2D23A","options":["#F2D23A","#C6F23A","#FF4F8B","#5B8CFF"]},"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { idx: [0, 0, 0], spinning: [false, false, false], spun: false };
+    this.timers = [];
+  }
+  componentWillUnmount() {
+    this.timers.forEach((t) => clearInterval(t));
+  }
+  doSpin() {
+    if (this.state.spinning.some(Boolean)) return;
+    this.setState({ spinning: [true, true, true] });
+    [0, 1, 2].forEach((r) => {
+      const t = setInterval(() => {
+        const idx = this.state.idx.slice();
+        idx[r] = (idx[r] + 1) % 6;
+        this.setState({ idx });
+      }, 70);
+      this.timers.push(t);
+      setTimeout(() => {
+        clearInterval(t);
+        const idx = this.state.idx.slice();
+        idx[r] = Math.floor(Math.random() * 6);
+        const spinning = this.state.spinning.slice();
+        spinning[r] = false;
+        this.setState({ idx, spinning, spun: true });
+      }, 900 + r * 450);
+    });
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#F2D23A';
+    const R = [
+      { label: 'Главный', items: ['Протея', 'Орхидея', 'Антуриум', 'Гортензия', 'Хризантема', 'Георгин'] },
+      { label: 'Компаньон', items: ['Дельфиниум', 'Краспедия', 'Гладиолус', 'Калла', 'Нерине', 'Орнитогалум'] },
+      { label: 'Зелень', items: ['Эвкалипт', 'Пальма', 'Папоротник', 'Амарант', 'Капуста', 'Молюцелла'] }
+    ];
+    const s = this.state;
+    const reels = R.map((r, i) => {
+      const k = s.idx[i];
+      return { label: r.label, cur: r.items[k], prev: r.items[(k + 5) % 6], next: r.items[(k + 1) % 6],
+        mainStyle: s.spinning[i] ? 'color: #7d776b; filter: blur(1.5px)' : 'color: ' + accent };
+    });
+    const busy = s.spinning.some(Boolean);
+    const picks = R.map((r, i) => r.items[s.idx[i]]);
+    const verdict = busy ? 'Крутится...' : s.spun ? picks[0] + ' + ' + picks[1].toLowerCase() + ' + ' + picks[2].toLowerCase() + '. Братья одобряют, но могут докинуть от себя.' : 'Жми «Крутить» и смотри, что выпадет.';
+    return { accent, reels, verdict, spinLabel: busy ? 'Крутим...' : s.spun ? 'Крутить ещё' : 'Крутить', spin: () => this.doSpin() };
+  }
+}
+</script>
+</body>
+</html>

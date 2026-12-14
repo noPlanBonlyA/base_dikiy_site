@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Конструктор банки</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0B0A}
+a{color:#F3EEE3}a:hover{color:#F2D23A}
+.bd-stem{transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1000px; box-sizing: border-box; background: #0C0B0A; color: #F3EEE3; font-family: Manrope, system-ui, sans-serif; padding: 64px 80px; display: flex; gap: 64px">
+
+<div style="flex: 1 1 0; min-width: 0; position: relative; background: #17150F; border-radius: 36px; overflow: hidden">
+<p style="position: absolute; left: 32px; top: 28px; margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A9A293">Превью · примерно так</p>
+<sc-for list="{{stems}}" as="s" hint-placeholder-count="5">
+<div class="bd-stem" style="{{s.wrap}}">
+<div style="{{s.head}}"></div>
+<div style="{{s.stem}}"></div>
+</div>
+</sc-for>
+<div style="position: absolute; left: calc(50% - 150px); bottom: 56px; width: 300px; height: 250px; border-radius: 16px 16px 34px 34px; overflow: hidden; box-shadow: inset -24px 0 40px rgba(0,0,0,0.35), inset 18px 0 30px rgba(255,255,255,0.08); {{canBg}}">
+<div style="height: 22px; background: #8F8A7E; border-bottom: 3px solid #5E5A51"></div>
+<div style="position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) rotate(-5deg); background: #F3EEE3; color: #0C0B0A; padding: 10px 16px; border-radius: 8px; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 20px; white-space: nowrap">BASE.DIKIY</div>
+</div>
+<div style="position: absolute; left: calc(50% - 190px); bottom: 36px; width: 380px; height: 26px; border-radius: 50%; background: rgba(0,0,0,0.45)"></div>
+</div>
+
+<div style="flex: 0 0 520px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Конструктор</p>
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 56px; line-height: 0.95; letter-spacing: -0.03em">Собери<br>свою банку</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #C9C2B3">Это набросок для братьев, а не точный заказ. Соберут из того, что сегодня самое сочное.</p>
+</div>
+
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px">
+<legend style="font-weight: 800; font-size: 14px; padding: 0; margin-bottom: 12px">Роспись банки</legend>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{cans}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">
+<span style="{{c.swatch}}"></span>
+<span style="font: 800 13px Manrope, sans-serif">{{c.label}}</span>
+</button>
+</sc-for>
+</div>
+</fieldset>
+
+<fieldset style="border: 0; padding: 0; margin: 0">
+<legend style="font-weight: 800; font-size: 14px; padding: 0; margin-bottom: 12px">Размер и настроение</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{sizes}}" as="z" hint-placeholder-count="3">
+<button type="button" onClick="{{z.pick}}" aria-pressed="{{z.on}}" style="{{z.style}}">{{z.label}}</button>
+</sc-for>
+<span style="width: 12px"></span>
+<sc-for list="{{moods}}" as="m" hint-placeholder-count="3">
+<button type="button" onClick="{{m.pick}}" aria-pressed="{{m.on}}" style="{{m.style}}">{{m.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+
+<fieldset style="border: 0; padding: 0; margin: 0">
+<legend style="font-weight: 800; font-size: 14px; padding: 0; margin-bottom: 12px">Какие цветы хочешь видеть</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{flowers}}" as="f" hint-placeholder-count="7">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}"><span style="{{f.dot}}"></span>{{f.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+
+<div style="margin-top: auto; background: #17150F; border-radius: 24px; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 14px; color: #A9A293">{{summary}}</span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 22px">±[ЦЕНА] ₽</span>
+</div>
+<button type="button" style="flex: none; min-height: 56px; padding: 0 26px; border: 0; border-radius: 999px; background: {{accent}}; color: #0C0B0A; font: 900 16px Unbounded, sans-serif; cursor: pointer">Отправить братьям</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F2D23A","options":["#F2D23A","#C6F23A","#FF4F8B","#5B8CFF"]},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { can: 'splash', size: 'M', mood: 'Дико', picked: ['kras', 'delf', 'prot', 'gort', 'evk'] };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#F2D23A';
+    const CANS = [
+      { id: 'splash', label: 'Брызги', bg: 'background: radial-gradient(#F2D23A 2px, transparent 3px) 0 0/22px 22px, radial-gradient(#FF4F8B 2px, transparent 3px) 11px 11px/22px 22px, #141210;' },
+      { id: 'acid', label: 'Кислота', bg: 'background: radial-gradient(circle at 22% 70%, #0C0B0A 14px, transparent 15px), radial-gradient(circle at 74% 34%, #0C0B0A 20px, transparent 21px), radial-gradient(circle at 60% 85%, #0C0B0A 8px, transparent 9px), #F2D23A;' },
+      { id: 'pink', label: 'Розовая', bg: 'background: repeating-linear-gradient(-45deg, #FF4F8B 0 18px, #FF7AA6 18px 36px);' },
+      { id: 'blue', label: 'Синяя', bg: 'background: repeating-linear-gradient(0deg, #3550F0 0 14px, #2A43CF 14px 28px);' }
+    ];
+    const FLOWERS = [
+      { id: 'kras', label: 'Краспедия', color: '#F2C21B', head: 'width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(#D9A80C 2px, transparent 3px) 0 0/8px 8px, #F2C21B;' },
+      { id: 'delf', label: 'Дельфиниум', color: '#3550F0', head: 'width: 40px; height: 130px; border-radius: 22px; background: radial-gradient(#9FB0FF 3px, transparent 4px) 0 0/14px 14px, #3550F0;' },
+      { id: 'prot', label: 'Протея', color: '#F06A9B', head: 'width: 74px; height: 86px; border-radius: 50% 50% 42% 42%; background: repeating-linear-gradient(90deg, #F06A9B 0 8px, #F48AB2 8px 14px);' },
+      { id: 'gort', label: 'Гортензия', color: '#B8324A', head: 'width: 104px; height: 104px; border-radius: 50%; background: radial-gradient(#7FAE4A 4px, transparent 5px) 0 0/16px 16px, radial-gradient(#B8324A 6px, transparent 7px) 8px 8px/16px 16px, #8E2A3C;' },
+      { id: 'antu', label: 'Антуриум', color: '#E8A33D', head: 'width: 70px; height: 70px; border-radius: 50% 0 50% 50%; transform: rotate(-45deg); background: radial-gradient(circle at 30% 30%, #F6C477, #E8A33D 70%);' },
+      { id: 'orch', label: 'Орхидея', color: '#E6B13B', head: 'width: 84px; height: 64px; border-radius: 60% 40% 55% 45%; background: radial-gradient(circle at 50% 50%, #B8324A 8px, transparent 9px), #E6B13B;' },
+      { id: 'evk', label: 'Эвкалипт', color: '#8FAE9A', head: 'width: 46px; height: 140px; border-radius: 24px; background: radial-gradient(ellipse 10px 8px, #9BB8A6 98%, transparent) 0 0/23px 20px, transparent;' }
+    ];
+    const s = this.state;
+    const chip = (on) => 'min-height: 44px; padding: 0 16px; border-radius: 999px; font: 800 14px Manrope, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; ' + (on ? 'background: #F3EEE3; color: #0C0B0A; border: 2px solid #F3EEE3' : 'background: transparent; color: #F3EEE3; border: 2px solid #3A362C');
+    const cans = CANS.map((c) => {
+      const on = s.can === c.id;
+      return { label: c.label, on: on ? 'true' : 'false', pick: () => this.setState({ can: c.id }),
+        style: 'min-height: 96px; padding: 10px; border-radius: 18px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; background: transparent; color: #F3EEE3; border: 2px solid ' + (on ? accent : '#3A362C'),
+        swatch: 'width: 100%; height: 44px; border-radius: 10px; ' + c.bg };
+    });
+    const sizes = ['S', 'M', 'Дикая'].map((label) => ({ label, on: s.size === label ? 'true' : 'false', style: chip(s.size === label), pick: () => this.setState({ size: label }) }));
+    const moods = ['Нежно', 'Ярко', 'Дико'].map((label) => ({ label, on: s.mood === label ? 'true' : 'false', style: chip(s.mood === label), pick: () => this.setState({ mood: label }) }));
+    const flowers = FLOWERS.map((f) => {
+      const on = s.picked.includes(f.id);
+      return { label: f.label, on: on ? 'true' : 'false', style: chip(on),
+        dot: 'width: 12px; height: 12px; border-radius: 50%; background: ' + f.color,
+        pick: () => this.setState({ picked: on ? s.picked.filter((x) => x !== f.id) : s.picked.concat(f.id) }) };
+    });
+    const chosen = FLOWERS.filter((f) => s.picked.includes(f.id));
+    const spread = { 'Нежно': 34, 'Ярко': 60, 'Дико': 96 }[s.mood];
+    const k = { S: 0.72, M: 1, 'Дикая': 1.32 }[s.size];
+    const n = chosen.length;
+    const lens = [240, 300, 200, 280, 320, 220, 290];
+    const stems = chosen.map((f, i) => {
+      const angle = n === 1 ? 0 : -spread / 2 + (spread * i) / (n - 1);
+      const len = Math.round(lens[i % lens.length] * k);
+      return {
+        wrap: 'position: absolute; left: calc(50% - 60px); bottom: 290px; width: 120px; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 100%; transform: rotate(' + angle + 'deg);',
+        head: f.head + ' flex: none;',
+        stem: 'width: 5px; height: ' + len + 'px; background: #4E7A3A; border-radius: 3px; margin-top: -6px;'
+      };
+    });
+    const canLabel = CANS.find((c) => c.id === s.can);
+    const summary = (canLabel ? canLabel.label : '') + ' · ' + s.size + ' · ' + s.mood.toLowerCase() + ' · ' + (n ? n + ' вид(а) цветов' : 'цветы на выбор братьев');
+    return { accent, cans, sizes, moods, flowers, stems, summary, canBg: canLabel ? canLabel.bg : '' };
+  }
+}
+</script>
+</body>
+</html>

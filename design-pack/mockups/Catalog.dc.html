@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Base.Dikiy — каталог</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0B0A}
+a{color:#F3EEE3}a:hover{color:#F2D23A}
+.bd-card img{transition:transform .5s ease}
+.bd-card:hover img{transform:scale(1.04)}
+</style>
+</helmet>
+<div style="background: #0C0B0A; color: #F3EEE3; font-family: Manrope, system-ui, sans-serif; min-height: 100vh">
+
+<header style="max-width: 1360px; margin: 0 auto; padding: 24px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<a href="Main.dc.html" style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 22px; letter-spacing: -0.02em; text-decoration: none; color: #F3EEE3">BASE<span style="color: {{accent}}">.</span>DIKIY</a>
+<nav aria-label="Главное меню" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; font-weight: 600">
+<a href="Catalog.dc.html" style="text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Букеты</a>
+<a href="Main.dc.html" style="text-decoration: none">Банки</a>
+<a href="Main.dc.html" style="text-decoration: none">Как заказать</a>
+<a href="Main.dc.html" style="text-decoration: none">Корпоративным</a>
+<a href="Main.dc.html" style="text-decoration: none">Контакты</a>
+</nav>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: {{accent}}; color: #0C0B0A; font-weight: 800; font-size: 15px; text-decoration: none">Хочу букет</a>
+</header>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 40px 40px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 760px">
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 88px; line-height: 0.92; letter-spacing: -0.04em">Что сейчас<br>на базе</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #C9C2B3">Каждый букет — один в своём роде. Это примеры: соберём похожий из того, что сегодня самое сочное.</p>
+</div>
+<p style="margin: 0; font-size: 15px; font-weight: 700; color: #A9A293">{{countLabel}}</p>
+</section>
+
+<div role="group" aria-label="Фильтр" style="max-width: 1360px; margin: 0 auto; padding: 0 40px 32px; display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.style}}">{{f.label}}</button>
+</sc-for>
+</div>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 0 40px 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px">
+<sc-for list="{{shown}}" as="b" hint-placeholder-count="6">
+<article class="bd-card" style="background: #17150F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 400px; overflow: hidden; position: relative">
+<img src="{{b.img}}" alt="{{b.name}}" style="width: 100%; height: 100%; object-fit: cover; object-position: center 35%">
+<span style="position: absolute; left: 14px; top: 14px; background: rgba(12,11,10,0.8); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800">{{b.tag}}</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 20px">{{b.name}}</h2>
+<span style="font-size: 15px; font-weight: 700; color: {{accent}}; white-space: nowrap">±[ЦЕНА] ₽</span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #A9A293; flex-grow: 1">{{b.note}}</p>
+<a href="Main.dc.html" style="display: inline-flex; justify-content: center; align-items: center; min-height: 48px; border-radius: 999px; background: #F3EEE3; color: #0C0B0A; font-weight: 800; font-size: 15px; text-decoration: none">Хочу такой</a>
+</div>
+</article>
+</sc-for>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 0 40px 100px">
+<div style="border: 2px dashed #3A362C; border-radius: 32px; padding: 48px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 720px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; letter-spacing: -0.02em">Не нашёл своё?</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #C9C2B3">Напиши, какие цветы любишь и сколько готов потратить плюс-минус. Остальное на нас.</p>
+</div>
+<a href="https://t.me/Base_flowershop" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 32px; border-radius: 999px; background: {{accent}}; color: #0C0B0A; font-weight: 800; font-size: 18px; text-decoration: none">Написать в Telegram</a>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F2D23A","options":["#F2D23A","#C6F23A","#FF4F8B","#5B8CFF"]},"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'Все' };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#F2D23A';
+    const all = [
+      { name: 'Тропический замес', tag: 'Тропики', note: 'Протея, пальма, нерине, краспедия, папоротник', img: '../public/photos/tropic1.jpg' },
+      { name: 'Синий дельфин', tag: 'Банки', note: 'Дельфиниум, гортензия, антуриум, подсолнух', img: '../public/photos/side.jpg' },
+      { name: 'Орхидейный', tag: 'Тропики', note: 'Цимбидиум, гербера, калла, эрингиум', img: '../public/photos/orchid1.jpg' },
+      { name: 'Большая банка', tag: 'Банки', note: 'Эвкалипт, гладиолус, краспедия, хризантема', img: '../public/photos/hero.jpg' },
+      { name: 'Розовая протея', tag: 'Тропики', note: 'Протея, амарант, капуста, орнитогалум', img: '../public/photos/tropic2.jpg' },
+      { name: 'Лохматый', tag: 'Букеты', note: 'Дельфиниум, гортензия, лейкоспермум, тюльпан', img: '../public/photos/close.jpg' },
+      { name: 'Жёлтая орхидея', tag: 'Букеты', note: 'Цимбидиум, калла, монстера, гвоздика', img: '../public/photos/orchid2.jpg' }
+    ];
+    const f = this.state.filter;
+    const shown = f === 'Все' ? all : all.filter((b) => b.tag === f);
+    const chip = (on) => 'min-height: 44px; padding: 0 20px; border-radius: 999px; font: 800 15px Manrope, sans-serif; cursor: pointer; ' + (on ? 'background: ' + accent + '; color: #0C0B0A; border: 2px solid ' + accent : 'background: transparent; color: #F3EEE3; border: 2px solid #3A362C');
+    const filters = ['Все', 'Букеты', 'Банки', 'Тропики'].map((label) => ({
+      label,
+      on: f === label ? 'true' : 'false',
+      style: chip(f === label),
+      pick: () => this.setState({ filter: label })
+    }));
+    const n = shown.length;
+    return { accent, filters, shown, countLabel: n + ' ' + (n === 1 ? 'букет' : n < 5 ? 'букета' : 'букетов') + ' в подборке' };
+  }
+}
+</script>
+</body>
+</html>

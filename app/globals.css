@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
+/*
+ * Токены Base.Dikiy (см. design-pack/DESIGN.md и design-pack/design/tokens.css).
+ * Чтобы сменить акцент на всём сайте — поменяй --bd-accent.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bd-bg: #0c0b0a;
+  --bd-surface: #17150f;
+  --bd-border: #2a271f;
+  --bd-border-strong: #3a362c;
+  --bd-text: #f3eee3;
+  --bd-text-2: #c9c2b3;
+  --bd-muted: #a9a293;
+  --bd-placeholder: #7d776b;
+  --bd-accent: #f2d23a;
+  --bd-on-accent: #0c0b0a;
+  --bd-hot: #ff4f8b;
+  --bd-green: #4e7a3a;
 }
 
+/*
+ * Классы Tailwind: bg-ink, bg-surface, border-line, text-cream, text-accent и т.д.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--bd-bg);
+  --color-surface: var(--bd-surface);
+  --color-line: var(--bd-border);
+  --color-line-strong: var(--bd-border-strong);
+  --color-cream: var(--bd-text);
+  --color-cream-2: var(--bd-text-2);
+  --color-muted: var(--bd-muted);
+  --color-placeholder: var(--bd-placeholder);
+  --color-accent: var(--bd-accent);
+  --color-on-accent: var(--bd-on-accent);
+  --color-hot: var(--bd-hot);
+  --color-leaf: var(--bd-green);
+
+  --font-display: var(--font-unbounded), sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+
+  --radius-card: 24px;
+  --radius-block: 36px;
+  --radius-input: 16px;
+
+  --container-site: 1360px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--bd-bg);
+    color: var(--bd-text);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--bd-accent);
+    color: var(--bd-on-accent);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--bd-placeholder);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--bd-accent);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Обёртка контента: 1360px, поля 40px (на мобиле 20px) */
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 20px;
+
+  @media (width >= 40rem) {
+    padding-inline: 40px;
+  }
+}
+
+/* Лейбл-капс: Manrope 700, 13px, uppercase, 0.12em */
+@utility label-caps {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Ссылка, которая подсвечивается акцентом на hover */
+@utility link-hover {
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: var(--bd-accent);
+  }
+}
+
+/* Любые анимации выключаем для тех, кто попросил меньше движения */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

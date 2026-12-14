@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Записка к букету</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&amp;family=Manrope:wght@400;500;700;800&amp;family=Caveat:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0B0A}
+a{color:#F3EEE3}a:hover{color:#F2D23A}
+textarea::placeholder,input::placeholder{color:#7d776b}
+</style>
+</helmet>
+<div style="width: 1440px; height: 860px; box-sizing: border-box; background: #0C0B0A; color: #F3EEE3; font-family: Manrope, system-ui, sans-serif; padding: 64px 80px; display: flex; gap: 64px">
+
+<div style="flex: 0 0 560px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Записка к букету</p>
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 56px; line-height: 0.95; letter-spacing: -0.03em">Что написать на бирке?</h1>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 800">Готовые варианты</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{presets}}" as="p" hint-placeholder-count="6">
+<button type="button" onClick="{{p.pick}}" style="{{p.style}}">{{p.label}}</button>
+</sc-for>
+</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 14px">Или своими словами
+<textarea rows="4" maxlength="140" value="{{text}}" onChange="{{onText}}" placeholder="Напиши что-нибудь от души" style="border: 2px solid #3A362C; border-radius: 18px; padding: 16px 18px; font: 500 17px/1.5 Manrope, sans-serif; background: transparent; color: #F3EEE3; resize: none"></textarea></label>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #A9A293"><span>Влезет до 140 символов</span><span>{{count}} / 140</span></div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 14px">Подпись
+<input type="text" value="{{sign}}" onChange="{{onSign}}" placeholder="От кого" style="min-height: 54px; border: 2px solid #3A362C; border-radius: 16px; padding: 0 18px; font: 500 17px Manrope, sans-serif; background: transparent; color: #F3EEE3"></label>
+<button type="button" onClick="{{toggleAnon}}" aria-pressed="{{anonOn}}" style="{{anonStyle}}">Анонимно: тайный поклонник</button>
+</div>
+
+<div style="flex: 1 1 0; min-width: 0; background: #17150F; border-radius: 36px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden">
+<img src="../public/photos/close.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35">
+<div style="position: relative; transform: rotate(-5deg); display: flex; flex-direction: column; align-items: center">
+<div style="width: 2px; height: 90px; background: #E4D9C2"></div>
+<div style="width: 440px; min-height: 300px; box-sizing: border-box; padding: 56px 40px 32px; background: radial-gradient(#B48C5C 1px, transparent 1.5px) 0 0/9px 9px, #C9A06A; color: #2A1F12; border-radius: 10px 10px 10px 10px; clip-path: polygon(14% 0, 86% 0, 100% 14%, 100% 100%, 0 100%, 0 14%); box-shadow: 0 30px 60px rgba(0,0,0,0.5); position: relative; display: flex; flex-direction: column; gap: 20px">
+<span style="position: absolute; left: 50%; top: 18px; transform: translateX(-50%); width: 18px; height: 18px; border-radius: 50%; background: #17150F"></span>
+<p style="margin: 0; font-family: Caveat, cursive; font-weight: 700; font-size: 40px; line-height: 1.1; white-space: pre-line">{{shown}}</p>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto">
+<span style="font-family: Caveat, cursive; font-weight: 500; font-size: 30px">{{signShown}}</span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 12px; letter-spacing: 0.02em">BASE.DIKIY</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F2D23A","options":["#F2D23A","#C6F23A","#FF4F8B","#5B8CFF"]},"$preview":{"width":1440,"height":860}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { text: 'Просто так. Кайфуй.', sign: 'Саня', anon: false };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#F2D23A';
+    const s = this.state;
+    const P = ['Просто так. Кайфуй.', 'Прости, был не прав.', 'С днюхой, легенда!', 'Ты лучше всех цветов. Но эти тоже ничего.', 'Мама, я поел.', 'Это не извинение. Это признание.'];
+    const presets = P.map((label) => {
+      const on = s.text === label;
+      return { label, pick: () => this.setState({ text: label }),
+        style: 'min-height: 44px; padding: 0 16px; border-radius: 999px; font: 700 14px Manrope, sans-serif; cursor: pointer; ' + (on ? 'background: ' + accent + '; color: #0C0B0A; border: 2px solid ' + accent : 'background: transparent; color: #F3EEE3; border: 2px solid #3A362C') };
+    });
+    return {
+      accent, presets,
+      text: s.text, sign: s.sign,
+      count: s.text.length,
+      shown: s.text || 'Тут будет твой текст',
+      signShown: s.anon ? 'Тайный поклонник' : (s.sign ? '— ' + s.sign : ''),
+      anonOn: s.anon ? 'true' : 'false',
+      anonStyle: 'align-self: flex-start; min-height: 48px; padding: 0 20px; border-radius: 999px; font: 800 14px Manrope, sans-serif; cursor: pointer; ' + (s.anon ? 'background: #FF4F8B; color: #0C0B0A; border: 2px solid #FF4F8B' : 'background: transparent; color: #F3EEE3; border: 2px solid #3A362C'),
+      toggleAnon: () => this.setState({ anon: !s.anon }),
+      onText: (e) => this.setState({ text: e.target.value.slice(0, 140) }),
+      onSign: (e) => this.setState({ sign: e.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>

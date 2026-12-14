@@ -1,0 +1,31 @@
+/* Base.Dikiy design tokens */
+:root {
+  --bd-bg: #0C0B0A;
+  --bd-surface: #17150F;
+  --bd-border: #2A271F;
+  --bd-border-strong: #3A362C;
+  --bd-text: #F3EEE3;
+  --bd-text-2: #C9C2B3;
+  --bd-muted: #A9A293;
+  --bd-placeholder: #7D776B;
+  --bd-accent: #F2D23A;
+  --bd-on-accent: #0C0B0A;
+  --bd-hot: #FF4F8B;
+  --bd-green: #4E7A3A;
+
+  --bd-font-display: "Unbounded", sans-serif;
+  --bd-font-body: "Manrope", system-ui, sans-serif;
+  --bd-font-hand: "Caveat", cursive;
+
+  --bd-radius-pill: 999px;
+  --bd-radius-card: 24px;
+  --bd-radius-block: 36px;
+  --bd-radius-input: 16px;
+
+  --bd-container: 1360px;
+  --bd-gutter: 40px;
+}
+
+@media (max-width: 640px) {
+  :root { --bd-gutter: 20px; }
+}

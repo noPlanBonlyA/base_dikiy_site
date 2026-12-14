@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Base.Dikiy — главная</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C0B0A}
+a{color:#F3EEE3}a:hover{color:#F2D23A}
+@keyframes bd-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.bd-run{animation:bd-run 28s linear infinite}
+.bd-card img{transition:transform .5s ease}
+.bd-card:hover img{transform:scale(1.04)}
+input::placeholder,textarea::placeholder{color:#7d776b}
+</style>
+</helmet>
+<div style="background: #0C0B0A; color: #F3EEE3; font-family: Manrope, system-ui, sans-serif; min-height: 100vh; overflow: hidden">
+
+<header style="max-width: 1360px; margin: 0 auto; padding: 24px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<a href="#top" style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 22px; letter-spacing: -0.02em; text-decoration: none; color: #F3EEE3">BASE<span style="color: {{accent}}">.</span>DIKIY</a>
+<nav aria-label="Главное меню" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px; font-weight: 600">
+<a href="Catalog.dc.html" style="text-decoration: none">Букеты</a>
+<a href="#banka" style="text-decoration: none">Банки</a>
+<a href="#how" style="text-decoration: none">Как заказать</a>
+<a href="#corp" style="text-decoration: none">Корпоративным</a>
+<a href="#contacts" style="text-decoration: none">Контакты</a>
+</nav>
+<a href="#order" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 22px; border-radius: 999px; background: {{accent}}; color: #0C0B0A; font-weight: 800; font-size: 15px; text-decoration: none">Хочу букет
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</header>
+
+<section id="top" style="max-width: 1360px; margin: 0 auto; padding: 32px 40px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-top: 24px">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A9A293">Цветочная база · Москва, Преображенка</p>
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 132px; line-height: 0.88; letter-spacing: -0.04em">АЛОХА<span style="color: {{accent}}">.</span></h1>
+<p style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 500; font-size: 30px; line-height: 1.2; max-width: 560px">Дикие букеты от двух братьев. Без курсов, без вывески — на чуйке.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #C9C2B3; max-width: 520px">Седьмой год собираем цветы так, как хочется нам: ярко, лохмато и с характером. Напиши, какие цветы любишь, — подберём и привезём по Москве.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#order" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 32px; border-radius: 999px; background: {{accent}}; color: #0C0B0A; font-weight: 800; font-size: 18px; text-decoration: none">Собрать мне букет</a>
+<a href="Catalog.dc.html" style="display: inline-flex; align-items: center; min-height: 60px; padding: 0 32px; border-radius: 999px; border: 2px solid #F3EEE3; color: #F3EEE3; font-weight: 800; font-size: 18px; text-decoration: none">Что сейчас на базе</a>
+</div>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; position: relative; min-height: 640px">
+<img src="../public/photos/hero.jpg" alt="Брат с огромным диким букетом в мастерской" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; border-radius: 28px">
+<div style="position: absolute; left: -22px; bottom: 56px; transform: rotate(-6deg); background: #FF4F8B; color: #0C0B0A; padding: 14px 22px; border-radius: 14px; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 22px; line-height: 1.05">НЕ ДЛЯ<br>ВСЕХ</div>
+<div style="position: absolute; right: 22px; top: 22px; background: rgba(12,11,10,0.78); padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 700">Собрано вчера на базе</div>
+</div>
+</section>
+
+<div aria-hidden="true" style="background: {{accent}}; color: #0C0B0A; padding: 18px 0; transform: rotate(-1.2deg); margin: 0 -40px; white-space: nowrap; overflow: hidden">
+<div class="bd-run" style="display: inline-flex; gap: 40px; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 34px; letter-spacing: -0.01em">
+<span>ДИКО</span><span>✺</span><span>ЯРКО</span><span>✺</span><span>ПО-БРАТСКИ</span><span>✺</span><span>ЗАБИРАЙ</span><span>✺</span><span>ДИКО</span><span>✺</span><span>ЯРКО</span><span>✺</span><span>ПО-БРАТСКИ</span><span>✺</span><span>ЗАБИРАЙ</span><span>✺</span><span>ДИКО</span><span>✺</span><span>ЯРКО</span><span>✺</span><span>ПО-БРАТСКИ</span><span>✺</span><span>ЗАБИРАЙ</span><span>✺</span>
+</div>
+</div>
+
+<section id="banka" style="max-width: 1360px; margin: 0 auto; padding: 120px 40px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; position: relative; height: 620px">
+<img src="../public/photos/side.jpg" alt="Фирменная расписная банка с диким букетом" style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%; border-radius: 28px">
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Наш главный хит</p>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 72px; line-height: 0.95; letter-spacing: -0.03em">Фирменная банка</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #C9C2B3">Расписная жестяная банка, а в ней — дикий букет. Ставишь на стол и сразу понятно: это не из перехода. Цветы из Голландии, Эквадора, Кении и от местных садоводов — что сегодня самое сочное, то и берём.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="background: #17150F; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 20px">S</span><span style="font-size: 15px; color: #A9A293">от [ЦЕНА] ₽</span></div>
+<div style="background: #17150F; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 20px">M</span><span style="font-size: 15px; color: #A9A293">от [ЦЕНА] ₽</span></div>
+<div style="background: #17150F; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 20px">ДИКАЯ</span><span style="font-size: 15px; color: #A9A293">от [ЦЕНА] ₽</span></div>
+</div>
+<a href="#order" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #F3EEE3; color: #0C0B0A; font-weight: 800; font-size: 17px; text-decoration: none">Хочу банку</a>
+</div>
+</section>
+
+<section style="max-width: 1360px; margin: 0 auto; padding: 60px 40px 80px; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 64px; line-height: 0.95; letter-spacing: -0.03em">Свежак<br>с базы</h2>
+<a href="Catalog.dc.html" style="font-weight: 800; font-size: 17px">Смотреть все букеты →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px">
+<sc-for list="{{fresh}}" as="b" hint-placeholder-count="4">
+<article class="bd-card" style="background: #17150F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 380px; overflow: hidden"><img src="{{b.img}}" alt="{{b.name}}" style="width: 100%; height: 100%; object-fit: cover"></div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
+<h3 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 20px">{{b.name}}</h3>
+<span style="font-size: 15px; font-weight: 700; color: {{accent}}; white-space: nowrap">±[ЦЕНА] ₽</span>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #A9A293">{{b.note}}</p>
+<a href="#order" style="display: inline-flex; justify-content: center; align-items: center; min-height: 48px; border-radius: 999px; border: 2px solid #3A362C; font-weight: 800; font-size: 15px; text-decoration: none">Хочу такой</a>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="how" style="max-width: 1360px; margin: 0 auto; padding: 60px 40px 80px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 64px; line-height: 0.95; letter-spacing: -0.03em">Как это работает</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<div style="border: 2px solid #2A271F; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 56px; color: {{accent}}">01</span>
+<h3 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 24px">Пишешь нам</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9C2B3">Какие цветы любишь, какие нет, повод и бюджет плюс-минус. Можно просто «сделайте красиво».</p>
+</div>
+<div style="border: 2px solid #2A271F; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 56px; color: {{accent}}">02</span>
+<h3 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 24px">Собираем дико</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9C2B3">Берём самое сочное, что сегодня на базе, и собираем руками. Скинем фото перед отправкой.</p>
+</div>
+<div style="border: 2px solid #2A271F; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 56px; color: {{accent}}">03</span>
+<h3 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 24px">Везём или забираешь</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9C2B3">Курьером по Москве или самовывоз с базы на Преображенке.</p>
+</div>
+</div>
+</section>
+
+<section id="order" style="max-width: 1360px; margin: 0 auto; padding: 40px 40px 100px">
+<div style="background: {{accent}}; color: #0C0B0A; border-radius: 36px; padding: 56px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 64px; line-height: 0.95; letter-spacing: -0.03em">Хочешь цветы?</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; font-weight: 500">Напиши, какие, — мы тебе что-нибудь подберём. Ответим в Telegram, согласуем, и только потом оплата.</p>
+<img src="../public/photos/close.jpg" alt="Дикий букет крупным планом" style="width: 100%; height: 300px; object-fit: cover; border-radius: 22px; margin-top: auto">
+</div>
+<form style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 14px">Как тебя зовут
+<input type="text" placeholder="Саня" style="min-height: 54px; border: 0; border-radius: 16px; padding: 0 18px; font: 500 17px Manrope, sans-serif; background: #0C0B0A; color: #F3EEE3"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 14px">Телефон или Telegram
+<input type="text" placeholder="@username" style="min-height: 54px; border: 0; border-radius: 16px; padding: 0 18px; font: 500 17px Manrope, sans-serif; background: #0C0B0A; color: #F3EEE3"></label>
+</div>
+<fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-weight: 800; font-size: 14px; padding: 0; margin-bottom: 10px">Повод</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{reasons}}" as="r" hint-placeholder-count="5">
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="{{r.style}}">{{r.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 14px">Какие цветы любишь, какие нет
+<textarea rows="4" placeholder="Обожает пионы и всё синее. Только без гвоздик, пожалуйста" style="border: 0; border-radius: 16px; padding: 16px 18px; font: 500 17px/1.5 Manrope, sans-serif; background: #0C0B0A; color: #F3EEE3; resize: vertical"></textarea></label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 14px">Бюджет, плюс-минус
+<input type="text" placeholder="₽" style="min-height: 54px; border: 0; border-radius: 16px; padding: 0 18px; font: 500 17px Manrope, sans-serif; background: #0C0B0A; color: #F3EEE3"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 14px">Когда нужно
+<input type="date" style="min-height: 54px; border: 0; border-radius: 16px; padding: 0 18px; font: 500 17px Manrope, sans-serif; background: #0C0B0A; color: #F3EEE3; color-scheme: dark"></label>
+</div>
+<div role="radiogroup" aria-label="Способ получения" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; background: rgba(12,11,10,0.12); padding: 6px; border-radius: 18px">
+<button type="button" role="radio" aria-checked="{{deliveryOn}}" onClick="{{pickDelivery}}" style="{{deliveryStyle}}">Курьер по Москве</button>
+<button type="button" role="radio" aria-checked="{{pickupOn}}" onClick="{{pickPickup}}" style="{{pickupStyle}}">Заберу сам</button>
+</div>
+<button type="button" style="min-height: 64px; border: 0; border-radius: 999px; background: #0C0B0A; color: {{accent}}; font: 900 19px Unbounded, sans-serif; cursor: pointer">Отправить братьям</button>
+<p style="margin: 0; font-size: 13px; font-weight: 500">Нажимая, соглашаешься на обработку данных. Спамить не будем, честно.</p>
+</form>
+</div>
+</section>
+
+<section id="corp" style="max-width: 1360px; margin: 0 auto; padding: 20px 40px 100px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Корпоративным</p>
+<h2 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 900; font-size: 56px; line-height: 0.98; letter-spacing: -0.03em">Офисы, клубы, салоны, агентства</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #C9C2B3; max-width: 640px">Регулярные поставки в офис, оформление ресепшена, разовые замесы на ивенты. Работаем официально, со счётом и закрывающими.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<a href="https://t.me/Base_flowershop" style="display: inline-flex; justify-content: center; align-items: center; min-height: 60px; border-radius: 999px; background: #F3EEE3; color: #0C0B0A; font-weight: 800; font-size: 17px; text-decoration: none">Обсудить в Telegram</a>
+<a href="mailto:[EMAIL]" style="display: inline-flex; justify-content: center; align-items: center; min-height: 60px; border-radius: 999px; border: 2px solid #F3EEE3; font-weight: 800; font-size: 17px; text-decoration: none">Написать на почту</a>
+</div>
+</section>
+
+<footer id="contacts" style="border-top: 2px solid #2A271F">
+<div style="max-width: 1360px; margin: 0 auto; padding: 56px 40px 40px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 220px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A9A293">База</span>
+<span style="font-size: 18px; font-weight: 700">Москва, Преображенка</span>
+<span style="font-size: 16px; color: #C9C2B3">[АДРЕС] · вывески нет, ищи по музыке</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 220px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A9A293">Пиши</span>
+<a href="https://t.me/Base_flowershop" style="font-size: 18px; font-weight: 700">Telegram @Base_flowershop</a>
+<span style="font-size: 16px; color: #C9C2B3">[ТЕЛЕФОН]</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 220px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #A9A293">Режим</span>
+<span style="font-size: 18px; font-weight: 700">[ЧАСЫ РАБОТЫ]</span>
+<span style="font-size: 16px; color: #C9C2B3">Охрана базы: пёс Август</span>
+</div>
+</div>
+<div style="font-family: Unbounded, sans-serif; font-weight: 900; font-size: 168px; line-height: 0.85; letter-spacing: -0.05em">BASE<span style="color: {{accent}}">.</span>DIKIY</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #A9A293">
+<span>Дикие букеты с любовью и на чуйке</span>
+<span>[ИП / ООО, ИНН]</span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#F2D23A","options":["#F2D23A","#C6F23A","#FF4F8B","#5B8CFF"]},"$preview":{"width":1440,"height":4700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { reason: 'Просто так', delivery: true };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#F2D23A';
+    const chip = (on) => 'min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #0C0B0A; font: 800 15px Manrope, sans-serif; cursor: pointer; ' + (on ? 'background: #0C0B0A; color: ' + accent : 'background: transparent; color: #0C0B0A');
+    const seg = (on) => 'min-height: 50px; border: 0; border-radius: 14px; font: 800 15px Manrope, sans-serif; cursor: pointer; ' + (on ? 'background: #0C0B0A; color: #F3EEE3' : 'background: transparent; color: #0C0B0A');
+    const reasons = ['Просто так', 'День рождения', 'Извиниться', 'Свидание', 'В офис'].map((label) => {
+      const on = this.state.reason === label;
+      return { label, on: on ? 'true' : 'false', style: chip(on), pick: () => this.setState({ reason: label }) };
+    });
+    const d = this.state.delivery;
+    return {
+      accent,
+      reasons,
+      deliveryOn: d ? 'true' : 'false',
+      pickupOn: d ? 'false' : 'true',
+      deliveryStyle: seg(d),
+      pickupStyle: seg(!d),
+      pickDelivery: () => this.setState({ delivery: true }),
+      pickPickup: () => this.setState({ delivery: false }),
+      fresh: [
+        { name: 'Тропический замес', note: 'Протея, пальма, нерине, краспедия', img: '../public/photos/tropic1.jpg' },
+        { name: 'Орхидейный', note: 'Цимбидиум, гербера, калла, эрингиум', img: '../public/photos/orchid1.jpg' },
+        { name: 'Синий дельфин', note: 'Дельфиниум, гортензия, антуриум', img: '../public/photos/close.jpg' },
+        { name: 'Розовая протея', note: 'Протея, амарант, капуста, орнитогалум', img: '../public/photos/tropic2.jpg' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
